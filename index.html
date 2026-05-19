@@ -15,22 +15,22 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
 :root {
   --ink:#111827;--ink2:#1f2937;--paper:#f8f6f1;--paper2:#f0ece3;--paper3:#e8e3d8;
   --white:#fff;--red:#b91c1c;--red-l:#fee2e2;--green:#166534;--gm:#16a34a;--green-l:#dcfce7;
   --blue:#1e40af;--blue-l:#dbeafe;--gold:#92400e;--gold-l:#fef3c7;--steel:#6b7280;--border:#d1d5db;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;font-size:14px;font-variant-numeric:lining-nums;font-feature-settings:"zero" 0;}
-.fi,.fi.mono{font-variant-numeric:lining-nums;font-feature-settings:"zero" 0;}
+body{font-family:'Inter','Noto Sans JP',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;font-size:14px;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;}
+.fi,.fi.mono{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;}
 
 /* HEADER */
 .hdr{background:var(--ink);padding:0 16px;position:sticky;top:0;z-index:200;}
 .hdr-top{display:flex;align-items:center;justify-content:space-between;padding:11px 0 0;}
 .logo{font-size:19px;font-weight:900;color:#fff;letter-spacing:.04em;}
 .logo em{color:#f87171;font-style:normal;}
-.logo-sub{font-size:10px;color:#6b7280;font-family:'Noto Sans JP',sans-serif;margin-top:1px;}
+.logo-sub{font-size:10px;color:#6b7280;font-family:'Inter','Noto Sans JP',sans-serif;margin-top:1px;}
 .tax-tog{display:flex;align-items:center;gap:5px;background:var(--ink2);border-radius:20px;padding:5px 10px;font-size:11px;color:#9ca3af;cursor:pointer;user-select:none;border:1px solid #374151;}
 .tax-tog span{color:#f87171;font-weight:700;}
 .nav{display:flex;margin-top:9px;border-bottom:2px solid #1f2937;overflow-x:auto;}
@@ -40,8 +40,8 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--i
 /* SUMMARY */
 .sbar{background:var(--ink2);padding:9px 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border-bottom:1px solid #374151;}
 .si{text-align:center;}
-.sl{font-size:9px;color:#6b7280;font-family:'Noto Sans JP',sans-serif;margin-bottom:2px;text-transform:uppercase;}
-.sv{font-size:12px;font-weight:700;font-family:'Noto Sans JP',sans-serif;color:#f3f4f6;}
+.sl{font-size:9px;color:#6b7280;font-family:'Inter','Noto Sans JP',sans-serif;margin-bottom:2px;text-transform:uppercase;}
+.sv{font-size:12px;font-weight:700;font-family:'Inter','Noto Sans JP',sans-serif;color:#f3f4f6;}
 .sv.red{color:#f87171;}.sv.green{color:#86efac;}.sv.gold{color:#fcd34d;}
 
 /* PAGES */
@@ -54,36 +54,36 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--i
 .card{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
 .fr{margin-bottom:12px;}.fr:last-child{margin-bottom:0;}
 .fl{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--steel);text-transform:uppercase;margin-bottom:4px;}
-.fi{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:4px;font-size:14px;font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--ink);appearance:none;transition:border-color .15s,background .15s;}
+.fi{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:4px;font-size:14px;font-family:'Inter','Noto Sans JP',sans-serif;background:var(--paper);color:var(--ink);appearance:none;transition:border-color .15s,background .15s;}
 .fi:focus{outline:none;border-color:#f87171;background:#fff;}
-.fi.mono{font-family:'Noto Sans JP',sans-serif;font-size:15px;}
+.fi.mono{font-family:'Inter','Noto Sans JP',sans-serif;font-size:15px;}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
 
 /* CHIPS */
 .chips{display:flex;flex-wrap:wrap;gap:6px;}
-.chip{padding:6px 10px;border:1px solid var(--border);border-radius:3px;font-size:11px;font-family:'Noto Sans JP',sans-serif;font-weight:500;color:var(--steel);cursor:pointer;background:var(--paper);transition:all .12s;white-space:nowrap;}
+.chip{padding:6px 10px;border:1px solid var(--border);border-radius:3px;font-size:11px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:500;color:var(--steel);cursor:pointer;background:var(--paper);transition:all .12s;white-space:nowrap;}
 .chip:hover{border-color:#f87171;color:var(--red);}
 .chip.sel{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;}
 
 /* PREVIEW */
 .prev{background:var(--paper2);border-left:3px solid #f87171;padding:11px 13px;border-radius:0 4px 4px 0;margin-top:12px;}
 .pr{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;color:var(--steel);}
-.pr .pv{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--ink);}
+.pr .pv{font-family:'Inter','Noto Sans JP',sans-serif;font-weight:600;color:var(--ink);}
 .pr.tot{border-top:1px solid var(--border);margin-top:7px;padding-top:7px;font-size:14px;}
 .pr.tot .pv{color:var(--gm);}
 .pr.ptax .pv{color:var(--blue);}
 .pr.prate .pv{color:var(--gold);}
 
 /* BUTTONS */
-.btn{width:100%;padding:12px;border:none;border-radius:4px;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:opacity .15s,transform .1s;letter-spacing:.04em;}
+.btn{width:100%;padding:12px;border:none;border-radius:4px;font-size:14px;font-weight:700;font-family:'Inter','Noto Sans JP',sans-serif;cursor:pointer;transition:opacity .15s,transform .1s;letter-spacing:.04em;}
 .btn:active{transform:translateY(1px);}
 .btn-p{background:var(--red);color:#fff;box-shadow:0 2px 0 #7f1d1d;}.btn-p:hover{opacity:.88;}
 .btn-s{background:var(--ink);color:#fff;}
 .btn-o{background:none;border:1px solid var(--border);color:var(--steel);}
 .btn-o:hover{border-color:var(--ink);color:var(--ink);}
 .btn-g{background:#059669;color:#fff;}
-.bsm{padding:5px 10px;font-size:11px;border-radius:3px;border:1px solid var(--border);background:none;color:var(--steel);cursor:pointer;font-family:'Noto Sans JP',sans-serif;}
+.bsm{padding:5px 10px;font-size:11px;border-radius:3px;border:1px solid var(--border);background:none;color:var(--steel);cursor:pointer;font-family:'Inter','Noto Sans JP',sans-serif;}
 .bsm:hover{border-color:var(--red);color:var(--red);}
 .br2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
 
@@ -99,25 +99,25 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--i
 @keyframes fu{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 .sc-h{background:var(--ink);padding:11px 14px;display:flex;justify-content:space-between;align-items:flex-start;}
 .sc-n{font-size:14px;font-weight:700;color:#fff;}
-.sc-d{font-size:10px;color:#9ca3af;font-family:'Noto Sans JP',sans-serif;margin-top:2px;}
+.sc-d{font-size:10px;color:#9ca3af;font-family:'Inter','Noto Sans JP',sans-serif;margin-top:2px;}
 .sc-al{font-size:9px;color:#9ca3af;text-align:right;}
-.sc-av{font-size:16px;font-weight:700;color:#fff;font-family:'Noto Sans JP',sans-serif;}
+.sc-av{font-size:16px;font-weight:700;color:#fff;font-family:'Inter','Noto Sans JP',sans-serif;}
 .sc-b{padding:10px 14px;}
 .sc-r{display:flex;justify-content:space-between;font-size:12px;color:var(--steel);margin-bottom:3px;}
-.sc-r .sv{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--ink);}
+.sc-r .sv{font-family:'Inter','Noto Sans JP',sans-serif;font-weight:600;color:var(--ink);}
 .sc-tags{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;}
 .sc-f{padding:9px 14px;background:var(--paper2);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
 .sc-pl{font-size:10px;color:var(--steel);font-weight:700;text-transform:uppercase;}
-.sc-pv{font-size:16px;font-weight:700;font-family:'Noto Sans JP',sans-serif;color:var(--gm);}
-.sc-mg{font-size:11px;font-family:'Noto Sans JP',sans-serif;color:var(--gold);font-weight:700;}
+.sc-pv{font-size:16px;font-weight:700;font-family:'Inter','Noto Sans JP',sans-serif;color:var(--gm);}
+.sc-mg{font-size:11px;font-family:'Inter','Noto Sans JP',sans-serif;color:var(--gold);font-weight:700;}
 
 /* EXPENSE CARD */
 .ec{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;animation:fu .2s ease;}
 .ec-cat{font-size:10px;font-weight:700;color:var(--steel);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
 .ec-desc{font-size:13px;font-weight:500;}
 .ec-meta{font-size:11px;color:var(--steel);margin-top:2px;}
-.ec-amt{font-size:15px;font-weight:700;font-family:'Noto Sans JP',sans-serif;text-align:right;}
-.ec-tax{font-size:10px;color:var(--blue);font-family:'Noto Sans JP',sans-serif;text-align:right;}
+.ec-amt{font-size:15px;font-weight:700;font-family:'Inter','Noto Sans JP',sans-serif;text-align:right;}
+.ec-tax{font-size:10px;color:var(--blue);font-family:'Inter','Noto Sans JP',sans-serif;text-align:right;}
 .ec-img{width:48px;height:48px;object-fit:cover;border-radius:4px;border:1px solid var(--border);margin-top:4px;cursor:pointer;}
 
 /* RECEIPT CAMERA */
@@ -141,17 +141,17 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--i
 .apikey-banner .text{font-size:12px;color:var(--gold);line-height:1.5;}
 .apikey-banner .text strong{display:block;font-size:13px;margin-bottom:2px;}
 .apikey-input-row{display:flex;gap:8px;margin-top:8px;}
-.apikey-input-row input{flex:1;padding:7px 10px;border:1px solid #d97706;border-radius:4px;font-size:12px;font-family:'Noto Sans JP',sans-serif;background:#fff;}
-.apikey-input-row button{padding:7px 12px;background:var(--gold);color:#fff;border:none;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Noto Sans JP',sans-serif;white-space:nowrap;}
+.apikey-input-row input{flex:1;padding:7px 10px;border:1px solid #d97706;border-radius:4px;font-size:12px;font-family:'Inter','Noto Sans JP',sans-serif;background:#fff;}
+.apikey-input-row button{padding:7px 12px;background:var(--gold);color:#fff;border:none;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Inter','Noto Sans JP',sans-serif;white-space:nowrap;}
 
 /* QUOTE CARD */
 .qc{background:var(--white);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.05);animation:fu .2s ease;}
 .qc-h{background:var(--ink2);padding:10px 14px;display:flex;justify-content:space-between;align-items:flex-start;}
 .qc-n{font-size:14px;font-weight:700;color:#fff;}
-.qc-d{font-size:10px;color:#9ca3af;font-family:'Noto Sans JP',sans-serif;margin-top:2px;}
+.qc-d{font-size:10px;color:#9ca3af;font-family:'Inter','Noto Sans JP',sans-serif;margin-top:2px;}
 .qc-b{padding:10px 14px;}
 .qc-r{display:flex;justify-content:space-between;font-size:12px;color:var(--steel);margin-bottom:3px;}
-.qc-r .qv{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--ink);}
+.qc-r .qv{font-family:'Inter','Noto Sans JP',sans-serif;font-weight:600;color:var(--ink);}
 .qc-f{padding:9px 14px;background:var(--paper2);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
 
 /* ACC TABLE */
@@ -161,16 +161,16 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--i
 .ar.hd{background:var(--paper2);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--steel);text-transform:uppercase;}
 .ar.tot{background:var(--ink);}
 .ar.tot .al{color:#9ca3af;font-size:12px;}
-.ar.tot .av{color:#86efac;font-size:16px;font-family:'Noto Sans JP',sans-serif;font-weight:700;}
+.ar.tot .av{color:#86efac;font-size:16px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:700;}
 .ar.sub{background:var(--paper2);}
 .al{color:var(--steel);}
-.av{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--ink);}
+.av{font-family:'Inter','Noto Sans JP',sans-serif;font-weight:600;color:var(--ink);}
 .av.pos{color:var(--gm);}.av.neg{color:var(--red);}.av.blue{color:var(--blue);}
 
 /* INVOICE */
 .inv-box{background:var(--white);border:2px solid var(--ink);border-radius:6px;padding:20px;margin-bottom:16px;font-size:13px;}
 .inv-title{font-size:22px;font-weight:900;letter-spacing:.05em;margin-bottom:4px;}
-.inv-sub{font-size:11px;color:var(--steel);font-family:'Noto Sans JP',sans-serif;}
+.inv-sub{font-size:11px;color:var(--steel);font-family:'Inter','Noto Sans JP',sans-serif;}
 .inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
 .inv-fl{font-size:10px;color:var(--steel);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px;}
 .inv-fv{font-size:13px;font-weight:500;border-bottom:1px solid var(--border);padding-bottom:4px;min-height:22px;}
@@ -178,13 +178,13 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--i
 .inv-tbl th{background:var(--ink);color:#fff;padding:6px 10px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.08em;}
 .inv-tbl td{padding:7px 10px;border-bottom:1px solid var(--paper3);}
 .inv-tbl tr:last-child td{border-bottom:none;}
-.inv-tbl .rt{text-align:right;font-family:'Noto Sans JP',sans-serif;}
+.inv-tbl .rt{text-align:right;font-family:'Inter','Noto Sans JP',sans-serif;}
 .inv-tots{border-top:2px solid var(--ink);padding-top:10px;}
 .itr{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;}
 .itr.grand{font-size:17px;font-weight:700;border-top:1px solid var(--border);margin-top:6px;padding-top:6px;}
-.itr .tv{font-family:'Noto Sans JP',sans-serif;font-weight:600;}
+.itr .tv{font-family:'Inter','Noto Sans JP',sans-serif;font-weight:600;}
 .itr.grand .tv{color:var(--red);}
-.inv-reg{font-size:11px;color:var(--steel);font-family:'Noto Sans JP',sans-serif;margin-top:12px;border-top:1px solid var(--border);padding-top:8px;}
+.inv-reg{font-size:11px;color:var(--steel);font-family:'Inter','Noto Sans JP',sans-serif;margin-top:12px;border-top:1px solid var(--border);padding-top:8px;}
 
 /* EXPORT */
 .exs{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:16px;margin-bottom:12px;}
@@ -241,7 +241,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--i
 <div id="installBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#111827;color:#fff;padding:12px 16px;z-index:999;align-items:center;justify-content:space-between;gap:10px;border-top:2px solid #f87171;">
   <div style="font-size:13px;font-weight:700;">📲 ホーム画面に追加するともっと便利</div>
   <div style="display:flex;gap:8px;flex-shrink:0;">
-    <button onclick="installApp()" style="background:#f87171;color:#fff;border:none;border-radius:4px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Noto Sans JP',sans-serif;">追加する</button>
+    <button onclick="installApp()" style="background:#f87171;color:#fff;border:none;border-radius:4px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Inter','Noto Sans JP',sans-serif;">追加する</button>
     <button onclick="document.getElementById('installBanner').style.display='none'" style="background:none;border:1px solid #374151;color:#9ca3af;border-radius:4px;padding:7px 12px;font-size:12px;cursor:pointer;">後で</button>
   </div>
 </div>
@@ -1110,7 +1110,7 @@ function renderQuotes(){
     div.innerHTML=`
       <div class="qc-h">
         <div><div class="qc-n">${q.siteName}</div><div class="qc-d">${q.date||'—'} ${q.expiry?'〜 有効期限: '+q.expiry:''}</div></div>
-        <div style="text-align:right"><div style="font-size:9px;color:#9ca3af">見積（税込）</div><div style="font-size:16px;font-weight:700;color:#fff;font-family:'Noto Sans JP',sans-serif">${fmt(q.total)}</div></div>
+        <div style="text-align:right"><div style="font-size:9px;color:#9ca3af">見積（税込）</div><div style="font-size:16px;font-weight:700;color:#fff;font-family:'Inter','Noto Sans JP',sans-serif">${fmt(q.total)}</div></div>
       </div>
       <div class="qc-b">
         ${q.to?`<div class="qc-r"><span>見積先</span><span class="qv">${q.to}</span></div>`:''}
@@ -1288,7 +1288,7 @@ async function exportInvoicePDF(){
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
     *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:'Noto Sans JP',sans-serif;padding:40px;color:#111;font-size:13px;background:#fff;}
+    body{font-family:'Inter','Noto Sans JP',sans-serif;padding:40px;color:#111;font-size:13px;background:#fff;}
     h1{font-size:28px;font-weight:900;letter-spacing:.05em;margin-bottom:4px;}
     .sub{color:#888;font-size:11px;margin-bottom:16px;}
     .meta{display:flex;justify-content:space-between;margin-bottom:20px;}
@@ -1380,7 +1380,7 @@ function generateQuotePDFDoc(to,date,expiry,siteName,work,amt,note){
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
     *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:'Noto Sans JP',sans-serif;padding:40px;color:#111;font-size:13px;background:#fff;}
+    body{font-family:'Inter','Noto Sans JP',sans-serif;padding:40px;color:#111;font-size:13px;background:#fff;}
     h1{font-size:28px;font-weight:900;letter-spacing:.05em;margin-bottom:4px;}
     .sub{color:#888;font-size:11px;margin-bottom:16px;}
     hr{border:none;border-top:2px solid #111;margin-bottom:16px;}
@@ -1444,7 +1444,7 @@ function exportSummaryPDF(){
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
     *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:'Noto Sans JP',sans-serif;padding:40px;color:#111;font-size:13px;}
+    body{font-family:'Inter','Noto Sans JP',sans-serif;padding:40px;color:#111;font-size:13px;}
     h1{font-size:24px;font-weight:900;margin-bottom:4px;}
     .sub{color:#888;font-size:11px;margin-bottom:16px;}
     hr{border:none;border-top:2px solid #111;margin-bottom:20px;}
