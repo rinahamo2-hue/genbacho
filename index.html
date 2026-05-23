@@ -451,7 +451,7 @@ body{font-family:'Inter','Noto Sans JP',sans-serif;background:var(--paper);color
   <div class="exs"><div class="ext">📤 売上仕訳CSV（弥生会計形式）</div><div class="exd">現場ごとの売上・外注工賃・材料費を仕訳形式で出力。</div><button class="btn btn-s" onclick="exportSiteCSV()">売上仕訳 CSVをダウンロード</button></div>
   <div class="exs"><div class="ext">📤 経費明細CSV（確定申告用）</div><div class="exd">勘定科目・摘要・税抜・消費税・税込・日付・現場名の一覧表。</div><button class="btn btn-s" onclick="exportDetailCSV()">経費明細 CSVをダウンロード</button></div>
   <div class="exs"><div class="ext">🖨️ 損益サマリーPDF</div><div class="exd">売上・経費・粗利・消費税の概算をPDFで出力。</div><button class="btn btn-o" onclick="exportSummaryPDF()">損益サマリー PDFをダウンロード</button></div>
-  <div class="exs" style="border-color:#f87171"><div class="ext" style="color:#ef4444">🗑️ データをすべて削除</div><div class="exd">現場・経費のデータをすべて削除します。この操作は取り消せません。</div><button class="btn" style="background:#ef4444;color:#fff" onclick="resetAllData()">全データを削除する</button></div>
+  <div class="exs" style="border-color:#f87171"><div class="ext" style="color:#ef4444">🗑️ データをすべて削除</div><div class="exd">現場・経費・見積書のデータをすべて削除します。この操作は取り消せません。</div><button class="btn" style="background:#ef4444;color:#fff" onclick="resetAllData()">全データを削除する</button></div>
   <div class="exs" style="border-color:#374151"><div class="ext" style="color:#9ca3af">🔑 PINをリセット</div><div class="exd">PINを忘れた場合や変更したい場合はこちら。</div><button class="btn" style="background:#1f2937;color:#fff" onclick="resetPin()">PINをリセットする</button></div>
 </div>
 
@@ -536,7 +536,7 @@ function saveAll(){
   localStorage.setItem('genbacho_expenses', JSON.stringify(expenses));
 }
 function resetAllData(){
-  if(!confirm('現場・経費のデータをすべて削除します。よろしいですか？'))return;
+  if(!confirm('現場・経費・見積書のデータをすべて削除します。よろしいですか？'))return;
   localStorage.removeItem('genbacho_sites');
   localStorage.removeItem('genbacho_expenses');
   location.reload();
@@ -1003,10 +1003,11 @@ function renderAcc(){
 
 // ── SELECTS ──
 function updateSelects(){
-  const ids=['eSite','rSite','iSite'];
-  const defaults=['— 現場外経費 —','— 現場外 —','— 現場を選択 —'];
+  const ids=['eSite','rSite'];
+  const defaults=['— 現場外経費 —','— 現場外 —'];
   ids.forEach((id,i)=>{
     const el=document.getElementById(id);
+    if(!el)return;
     const cur=el.value;
     el.innerHTML=`<option value="">${defaults[i]}</option>`;
     sites.forEach(s=>{el.innerHTML+=`<option value="${s.id}">${s.name}</option>`;});
