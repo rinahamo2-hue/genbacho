@@ -144,16 +144,6 @@ body{font-family:'Inter','Noto Sans JP',sans-serif;background:var(--paper);color
 .apikey-input-row input{flex:1;padding:7px 10px;border:1px solid #d97706;border-radius:4px;font-size:12px;font-family:'Inter','Noto Sans JP',sans-serif;background:#fff;}
 .apikey-input-row button{padding:7px 12px;background:var(--gold);color:#fff;border:none;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Inter','Noto Sans JP',sans-serif;white-space:nowrap;}
 
-/* QUOTE CARD */
-.qc{background:var(--white);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.05);animation:fu .2s ease;}
-.qc-h{background:var(--ink2);padding:10px 14px;display:flex;justify-content:space-between;align-items:flex-start;}
-.qc-n{font-size:14px;font-weight:700;color:#fff;}
-.qc-d{font-size:10px;color:#9ca3af;font-family:'Inter','Noto Sans JP',sans-serif;margin-top:2px;}
-.qc-b{padding:10px 14px;}
-.qc-r{display:flex;justify-content:space-between;font-size:12px;color:var(--steel);margin-bottom:3px;}
-.qc-r .qv{font-family:'Inter','Noto Sans JP',sans-serif;font-weight:600;color:var(--ink);}
-.qc-f{padding:9px 14px;background:var(--paper2);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
-
 /* ACC TABLE */
 .at{background:var(--white);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:16px;}
 .ar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--paper3);font-size:13px;}
@@ -166,25 +156,6 @@ body{font-family:'Inter','Noto Sans JP',sans-serif;background:var(--paper);color
 .al{color:var(--steel);}
 .av{font-family:'Inter','Noto Sans JP',sans-serif;font-weight:600;color:var(--ink);}
 .av.pos{color:var(--gm);}.av.neg{color:var(--red);}.av.blue{color:var(--blue);}
-
-/* INVOICE */
-.inv-box{background:var(--white);border:2px solid var(--ink);border-radius:6px;padding:20px;margin-bottom:16px;font-size:13px;}
-.inv-title{font-size:22px;font-weight:900;letter-spacing:.05em;margin-bottom:4px;}
-.inv-sub{font-size:11px;color:var(--steel);font-family:'Inter','Noto Sans JP',sans-serif;}
-.inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
-.inv-fl{font-size:10px;color:var(--steel);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px;}
-.inv-fv{font-size:13px;font-weight:500;border-bottom:1px solid var(--border);padding-bottom:4px;min-height:22px;}
-.inv-tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px;}
-.inv-tbl th{background:var(--ink);color:#fff;padding:6px 10px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.08em;}
-.inv-tbl td{padding:7px 10px;border-bottom:1px solid var(--paper3);}
-.inv-tbl tr:last-child td{border-bottom:none;}
-.inv-tbl .rt{text-align:right;font-family:'Inter','Noto Sans JP',sans-serif;}
-.inv-tots{border-top:2px solid var(--ink);padding-top:10px;}
-.itr{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;}
-.itr.grand{font-size:17px;font-weight:700;border-top:1px solid var(--border);margin-top:6px;padding-top:6px;}
-.itr .tv{font-family:'Inter','Noto Sans JP',sans-serif;font-weight:600;}
-.itr.grand .tv{color:var(--red);}
-.inv-reg{font-size:11px;color:var(--steel);font-family:'Inter','Noto Sans JP',sans-serif;margin-top:12px;border-top:1px solid var(--border);padding-top:8px;}
 
 /* EXPORT */
 .exs{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:16px;margin-bottom:12px;}
@@ -255,8 +226,6 @@ body{font-family:'Inter','Noto Sans JP',sans-serif;background:var(--paper);color
     <div class="tab active" onclick="showPage('sites',this)">現場</div>
     <div class="tab" onclick="showPage('receipt',this)">領収書</div>
     <div class="tab" onclick="showPage('expenses',this)">経費</div>
-    <div class="tab" onclick="showPage('quote',this)">見積書</div>
-    <div class="tab" onclick="showPage('invoice',this)">請求書</div>
     <div class="tab" onclick="showPage('accounting',this)">会計</div>
     <div class="tab" onclick="showPage('export',this)">出力</div>
   </div>
@@ -450,59 +419,6 @@ body{font-family:'Inter','Noto Sans JP',sans-serif;background:var(--paper);color
   <div id="expensesList"><div class="empty" id="expensesEmpty"><div class="empty-icon">🧾</div><div class="empty-txt">経費がまだありません</div></div></div>
 </div>
 
-<!-- ══════════ QUOTE ══════════ -->
-<div class="page" id="page-quote">
-  <div class="sec">見積書を作成</div>
-  <div class="card">
-    <div class="fr"><label class="fl">見積先</label><input class="fi" id="qTo" placeholder="○○建設株式会社 御中" type="text"></div>
-    <div class="g2">
-      <div class="fr"><label class="fl">見積日</label><input class="fi" id="qDate" type="date"></div>
-      <div class="fr"><label class="fl">有効期限</label><input class="fi" id="qExpiry" type="date"></div>
-    </div>
-    <div class="fr"><label class="fl">現場名・工事名</label><input class="fi" id="qSiteName" placeholder="例：○○工事" type="text"></div>
-    <div class="fr"><label class="fl">工事内容</label><input class="fi" id="qWork" placeholder="例：舗装打替工事一式" type="text"></div>
-    <div class="fr"><label class="fl">見積金額（税抜）</label><input class="fi mono" id="qAmt" placeholder="0" type="number" oninput="updateQP()"></div>
-    <div class="fr">
-      <label class="fl">備考</label>
-      <input class="fi" id="qNote" placeholder="例：材料費・外注工賃含む" type="text">
-    </div>
-    <div class="prev" id="quotePrev" style="display:none">
-      <div class="pr"><span>見積金額（税抜）</span><span class="pv" id="qpAmt">—</span></div>
-      <div class="pr ptax"><span>消費税10%</span><span class="pv" id="qpTax">—</span></div>
-      <div class="pr tot"><span>見積合計（税込）</span><span class="pv" id="qpTotal">—</span></div>
-    </div>
-    <div class="br2">
-      <button class="btn btn-p" onclick="addQuote()">＋ 見積書を保存</button>
-      <button class="btn btn-o" onclick="exportQuotePDF()">PDF出力</button>
-    </div>
-  </div>
-  <div class="sec">見積書一覧</div>
-  <div id="quoteList"><div class="empty" id="quoteEmpty"><div class="empty-icon">📋</div><div class="empty-txt">見積書がまだありません</div></div></div>
-</div>
-
-<!-- ══════════ INVOICE ══════════ -->
-<div class="page" id="page-invoice">
-  <div class="sec">請求書設定</div>
-  <div class="card">
-    <div class="g2">
-      <div class="fr"><label class="fl">自社名</label><input class="fi" id="iMyName" placeholder="株式会社○○工務店" type="text"></div>
-      <div class="fr"><label class="fl">担当者名</label><input class="fi" id="iMyPerson" placeholder="山田太郎" type="text"></div>
-    </div>
-    <div class="fr"><label class="fl">自社 インボイス登録番号</label><input class="fi mono" id="iMyRegNo" placeholder="T1234567890123" type="text"></div>
-    <div class="g2">
-      <div class="fr"><label class="fl">請求先</label><input class="fi" id="iTo" placeholder="○○建設株式会社" type="text"></div>
-      <div class="fr"><label class="fl">請求日</label><input class="fi" id="iDate" type="date"></div>
-    </div>
-    <div class="fr"><label class="fl">現場を選択</label><select class="fi" id="iSite" onchange="updateInvPrev()"><option value="">— 現場を選択 —</option></select></div>
-    <div class="br2">
-      <button class="btn btn-s" onclick="updateInvPrev()">プレビュー更新</button>
-      <button class="btn btn-o" onclick="exportInvoicePDF()">PDF出力</button>
-    </div>
-  </div>
-  <div class="sec">適格請求書プレビュー</div>
-  <div class="inv-box" id="invPrev"><div style="color:var(--steel);text-align:center;padding:20px;font-size:13px">現場を選択するとプレビューが表示されます</div></div>
-</div>
-
 <!-- ══════════ ACCOUNTING ══════════ -->
 <div class="page" id="page-accounting">
   <div class="sec">損益サマリー</div>
@@ -560,24 +476,6 @@ body{font-family:'Inter','Noto Sans JP',sans-serif;background:var(--paper);color
   </div>
 </div>
 
-<!-- MODAL: quote edit -->
-<div class="modal-bg" id="quoteEditModal" onclick="if(event.target===this)closeQuoteEdit()">
-  <div class="modal" style="max-height:90vh;overflow-y:auto;">
-    <div class="modal-h"><span>見積書を編集</span><button class="modal-close" onclick="closeQuoteEdit()">×</button></div>
-    <div class="modal-body" style="padding:16px">
-      <div class="fr"><label class="fl">見積先</label><input class="fi" id="eqTo" type="text"></div>
-      <div class="fr"><label class="fl">工事名</label><input class="fi" id="eqSiteName" type="text"></div>
-      <div class="fr"><label class="fl">工事内容</label><input class="fi" id="eqWork" type="text"></div>
-      <div class="fr"><label class="fl">見積金額（税抜）</label><input class="fi mono" id="eqAmt" type="text" inputmode="numeric" oninput="formatInput(this)"></div>
-      <div class="g2">
-        <div class="fr"><label class="fl">発行日</label><input class="fi" id="eqDate" type="date"></div>
-        <div class="fr"><label class="fl">有効期限</label><input class="fi" id="eqExpiry" type="date"></div>
-      </div>
-      <div class="fr"><label class="fl">備考</label><input class="fi" id="eqNote" type="text"></div>
-      <button class="btn btn-p" style="margin-top:8px" onclick="saveQuoteEdit()">保存する</button>
-    </div>
-  </div>
-</div>
 <div class="modal-bg" id="siteEditModal" onclick="if(event.target===this)closeSiteEdit()">
   <div class="modal" style="max-height:90vh;overflow-y:auto;">
     <div class="modal-h"><span>現場を編集</span><button class="modal-close" onclick="closeSiteEdit()">×</button></div>
@@ -633,23 +531,18 @@ function loadData(){
 function loadExpenses(){
   try{ return JSON.parse(localStorage.getItem('genbacho_expenses')||'[]'); }catch(e){ return []; }
 }
-function loadQuotes(){
-  try{ return JSON.parse(localStorage.getItem('genbacho_quotes')||'[]'); }catch(e){ return []; }
-}
 function saveAll(){
   localStorage.setItem('genbacho_sites', JSON.stringify(sites));
   localStorage.setItem('genbacho_expenses', JSON.stringify(expenses));
-  localStorage.setItem('genbacho_quotes', JSON.stringify(quotes));
 }
 function resetAllData(){
   if(!confirm('現場・経費・見積書のデータをすべて削除します。よろしいですか？'))return;
   localStorage.removeItem('genbacho_sites');
   localStorage.removeItem('genbacho_expenses');
-  localStorage.removeItem('genbacho_quotes');
   location.reload();
 }
 
-let sites=loadData(), expenses=loadExpenses(), quotes=loadQuotes();
+let sites=loadData(), expenses=loadExpenses();
 let taxDisplay='excl', selectedPay='', selectedCat='';
 let currentImg=null; // base64
 let apiKey = localStorage.getItem('genbacho_apikey') || '';
@@ -708,7 +601,6 @@ function showPage(name,el){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
   el.classList.add('active');
-  if(name==='invoice')updateInvPrev();
   if(name==='accounting')renderAcc();
 }
 function selChip(el,group,val){
@@ -946,37 +838,9 @@ function addExpense(){
   renderAll();
 }
 
-// ── QUOTE FORM ──
-function updateQP(){
-  const amt=parseFloat(document.getElementById('qAmt').value)||0;
-  const prev=document.getElementById('quotePrev');
-  if(amt>0){
-    prev.style.display='block';
-    const tax=amt*TAX;
-    document.getElementById('qpAmt').textContent=fmt(amt);
-    document.getElementById('qpTax').textContent=fmt(tax);
-    document.getElementById('qpTotal').textContent=fmt(amt+tax);
-  } else prev.style.display='none';
-}
-function addQuote(){
-  const to=document.getElementById('qTo').value.trim();
-  const date=document.getElementById('qDate').value;
-  const expiry=document.getElementById('qExpiry').value;
-  const siteName=document.getElementById('qSiteName').value.trim();
-  const work=document.getElementById('qWork').value.trim();
-  const amt=parseFloat(document.getElementById('qAmt').value)||0;
-  const note=document.getElementById('qNote').value.trim();
-  if(!siteName||amt===0){alert('工事名と見積金額は必須です');return;}
-  quotes.push({id:Date.now(),to,date,expiry,siteName,work,amt,note,tax:amt*TAX,total:amt+amt*TAX});
-  ['qTo','qDate','qExpiry','qSiteName','qWork','qAmt','qNote'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('quotePrev').style.display='none';
-  renderAll();
-}
-
-// ── RENDER ──
 function renderAll(){
   saveAll();
-  renderSummary();renderSites();renderExpenses();renderReceipts();renderQuotes();updateSelects();
+  renderSummary();renderSites();renderExpenses();renderReceipts();updateSelects();
 }
 
 function renderSummary(){
@@ -1097,40 +961,6 @@ function renderReceipts(){
   });
 }
 
-function renderQuotes(){
-  const list=document.getElementById('quoteList');
-  if(!list)return;
-  list.innerHTML='';
-  if(quotes.length===0){
-    list.innerHTML='<div class="empty"><div class="empty-icon">📋</div><div class="empty-txt">見積書がまだありません</div></div>';
-    return;
-  }
-  quotes.forEach(q=>{
-    const div=document.createElement('div');div.className='qc';
-    div.innerHTML=`
-      <div class="qc-h">
-        <div><div class="qc-n">${q.siteName}</div><div class="qc-d">${q.date||'—'} ${q.expiry?'〜 有効期限: '+q.expiry:''}</div></div>
-        <div style="text-align:right"><div style="font-size:9px;color:#9ca3af">見積（税込）</div><div style="font-size:16px;font-weight:700;color:#fff;font-family:'Inter','Noto Sans JP',sans-serif">${fmt(q.total)}</div></div>
-      </div>
-      <div class="qc-b">
-        ${q.to?`<div class="qc-r"><span>見積先</span><span class="qv">${q.to}</span></div>`:''}
-        <div class="qc-r"><span>工事内容</span><span class="qv">${q.work||'—'}</span></div>
-        <div class="qc-r"><span>見積金額（税抜）</span><span class="qv">${fmt(q.amt)}</span></div>
-        <div class="qc-r"><span>消費税10%</span><span class="qv">${fmt(q.tax)}</span></div>
-        ${q.note?`<div class="qc-r"><span>備考</span><span class="qv">${q.note}</span></div>`:''}
-      </div>
-      <div class="qc-f">
-        <span class="tag tb">見積書</span>
-        <div style="display:flex;gap:6px">
-          <button class="bsm" onclick="exportSingleQuotePDF(${q.id})">PDF</button>
-          <button class="bsm" onclick="editQuote(${q.id})">編集</button>
-          <button class="bsm" style="color:var(--red)" onclick="delQuote(${q.id})">削除</button>
-        </div>
-      </div>`;
-    list.appendChild(div);
-  });
-}
-
 function renderAcc(){
   const totalRev=sites.reduce((a,s)=>a+s.rev,0);
   const totalRevTax=totalRev*TAX;
@@ -1171,39 +1001,6 @@ function renderAcc(){
   }
 }
 
-// ── INVOICE ──
-function updateInvPrev(){
-  const siteId=document.getElementById('iSite').value;
-  const site=sites.find(s=>s.id==siteId);
-  const myName=document.getElementById('iMyName').value||'（自社名）';
-  const myPerson=document.getElementById('iMyPerson').value||'';
-  const myRegNo=document.getElementById('iMyRegNo').value||'未設定';
-  const toName=document.getElementById('iTo').value||'（請求先）';
-  const invDate=document.getElementById('iDate').value||'—';
-  const box=document.getElementById('invPrev');
-  if(!site){box.innerHTML='<div style="color:var(--steel);text-align:center;padding:20px;font-size:13px">現場を選択するとプレビューが表示されます</div>';return;}
-  const rt=site.rev*TAX;const ri=site.rev+rt;
-  box.innerHTML=`
-    <div class="inv-title">適格請求書</div>
-    <div class="inv-sub">QUALIFIED INVOICE — インボイス制度対応</div>
-    <div class="inv-grid">
-      <div><div class="inv-fl">請求先</div><div class="inv-fv">${toName} 御中</div></div>
-      <div><div class="inv-fl">請求日</div><div class="inv-fv">${invDate}</div></div>
-      <div><div class="inv-fl">請求者</div><div class="inv-fv">${myName}${myPerson?'　'+myPerson:''}</div></div>
-      <div><div class="inv-fl">現場名</div><div class="inv-fv">${site.name}</div></div>
-    </div>
-    <table class="inv-tbl">
-      <thead><tr><th>品目</th><th class="rt">税抜金額</th><th class="rt">税率</th><th class="rt">消費税</th><th class="rt">税込金額</th></tr></thead>
-      <tbody><tr><td>${site.name}</td><td class="rt">${fmtN(site.rev)}</td><td class="rt">10%</td><td class="rt">${fmtN(rt)}</td><td class="rt">${fmtN(ri)}</td></tr></tbody>
-    </table>
-    <div class="inv-tots">
-      <div class="itr"><span>小計（税抜）</span><span class="tv">${fmt(site.rev)}</span></div>
-      <div class="itr"><span>消費税（10%）</span><span class="tv">${fmt(rt)}</span></div>
-      <div class="itr grand"><span>ご請求金額（税込）</span><span class="tv">${fmt(ri)}</span></div>
-    </div>
-    <div class="inv-reg">登録番号：${myRegNo}（適格請求書発行事業者）<br>入金条件：${site.payment||'—'}</div>`;
-}
-
 // ── SELECTS ──
 function updateSelects(){
   const ids=['eSite','rSite','iSite'];
@@ -1220,7 +1017,6 @@ function updateSelects(){
 // ── DELETE ──
 function delSite(id){sites=sites.filter(s=>s.id!==id);renderAll();}
 function delExp(id){expenses=expenses.filter(e=>e.id!==id);renderAll();}
-function delQuote(id){quotes=quotes.filter(q=>q.id!==id);renderAll();}
 
 // ── MODAL ──
 function openModal(src){
@@ -1273,161 +1069,6 @@ function exportDetailCSV(){
   dlCSV('経費明細_確定申告用.csv',rows);
 }
 
-// ── PDF: INVOICE ──
-async function exportInvoicePDF(){
-  const siteId=document.getElementById('iSite').value;
-  const site=sites.find(s=>s.id==siteId);
-  if(!site){alert('現場を選択してください');return;}
-  const myName=document.getElementById('iMyName').value||'（自社名）';
-  const myPerson=document.getElementById('iMyPerson').value||'';
-  const myRegNo=document.getElementById('iMyRegNo').value||'未設定';
-  const toName=document.getElementById('iTo').value||'（請求先）';
-  const invDate=document.getElementById('iDate').value||'—';
-  const rt=Math.round(site.rev*TAX),ri=site.rev+rt;
-  const html=`<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
-    *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:'Inter','Noto Sans JP',sans-serif;padding:40px;color:#111;font-size:13px;background:#fff;}
-    h1{font-size:28px;font-weight:900;letter-spacing:.05em;margin-bottom:4px;}
-    .sub{color:#888;font-size:11px;margin-bottom:16px;}
-    .meta{display:flex;justify-content:space-between;margin-bottom:20px;}
-    hr{border:none;border-top:2px solid #111;margin-bottom:16px;}
-    .grid{display:grid;grid-template-columns:1fr 1fr;margin-bottom:20px;}
-    .label{color:#888;font-size:10px;margin-bottom:4px;}
-    .name{font-size:15px;font-weight:700;}
-    table{width:100%;border-collapse:collapse;margin-bottom:16px;}
-    thead{background:#111;color:#fff;}
-    th{padding:8px 10px;font-size:11px;font-weight:700;text-align:left;}
-    th:not(:first-child){text-align:right;}
-    td{padding:8px 10px;font-size:12px;border-bottom:1px solid #e5e7eb;}
-    td:not(:first-child){text-align:right;}
-    .totals{text-align:right;margin-bottom:20px;}
-    .totals div{margin-bottom:4px;font-size:12px;}
-    .total-main{font-size:18px;font-weight:900;color:#b91c1c;margin-top:8px;}
-    .footer{color:#888;font-size:10px;margin-top:24px;}
-    .terms div{margin-bottom:4px;}
-  </style></head><body>
-  <h1>適格請求書</h1>
-  <div class="sub">インボイス制度対応 Qualified Invoice</div>
-  <hr>
-  <div class="meta">
-    <div></div>
-    <div style="text-align:right;font-size:12px;">
-      <div>発行日：${invDate}</div>
-      <div>登録番号：${myRegNo}</div>
-    </div>
-  </div>
-  <div class="grid" style="margin-bottom:24px;">
-    <div>
-      <div class="label">請求先</div>
-      <div class="name">${toName} 御中</div>
-    </div>
-    <div>
-      <div class="label">請求元</div>
-      <div class="name">${myName}</div>
-      ${myPerson?`<div style="font-size:12px;margin-top:2px;">${myPerson}</div>`:''}
-    </div>
-  </div>
-  <div style="margin-bottom:8px;font-size:11px;color:#888;">工事名</div>
-  <div style="font-size:16px;font-weight:700;margin-bottom:16px;">${site.name}</div>
-  <table>
-    <thead><tr><th>摘要</th><th>税抜金額</th><th>消費税率</th><th>消費税額</th><th>税込金額</th></tr></thead>
-    <tbody><tr>
-      <td>${site.name}</td>
-      <td>${fmtN(site.rev)}</td>
-      <td>10%</td>
-      <td>${fmtN(rt)}</td>
-      <td>${fmtN(ri)}</td>
-    </tr></tbody>
-  </table>
-  <div class="totals">
-    <div>小計（税抜）：¥${fmtN(site.rev)}</div>
-    <div style="color:#1e40af;">消費税（10%）：¥${fmtN(rt)}</div>
-    <div class="total-main">合計（税込）：¥${fmtN(ri)}</div>
-  </div>
-  <div class="terms">
-    <div>支払条件：${site.payment||'—'}</div>
-    <div>インボイス登録番号：${myRegNo}</div>
-  </div>
-  <div class="footer">※本書は適格請求書等保存方式（インボイス制度）に対応した適格請求書です。</div>
-  <script>window.onload=()=>{window.print();}<\/script>
-  </body></html>`;
-  const w=window.open('','_blank');
-  w.document.write(html);
-  w.document.close();
-}
-
-// ── PDF: QUOTE ──
-function exportQuotePDF(){
-  const to=document.getElementById('qTo').value||'（見積先）';
-  const date=document.getElementById('qDate').value||'—';
-  const expiry=document.getElementById('qExpiry').value||'—';
-  const siteName=document.getElementById('qSiteName').value||'（工事名）';
-  const work=document.getElementById('qWork').value||'—';
-  const amt=getInputNum('qAmt');
-  const note=document.getElementById('qNote').value||'';
-  if(amt===0){alert('見積金額を入力してください');return;}
-  generateQuotePDFDoc(to,date,expiry,siteName,work,amt,note);
-}
-function exportSingleQuotePDF(id){
-  const q=quotes.find(x=>x.id===id);if(!q)return;
-  generateQuotePDFDoc(q.to||'（見積先）',q.date||'—',q.expiry||'—',q.siteName,q.work||'—',q.amt,q.note||'');
-}
-function generateQuotePDFDoc(to,date,expiry,siteName,work,amt,note){
-  const tax=Math.round(amt*TAX),total=amt+tax;
-  const html=`<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
-    *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:'Inter','Noto Sans JP',sans-serif;padding:40px;color:#111;font-size:13px;background:#fff;}
-    h1{font-size:28px;font-weight:900;letter-spacing:.05em;margin-bottom:4px;}
-    .sub{color:#888;font-size:11px;margin-bottom:16px;}
-    hr{border:none;border-top:2px solid #111;margin-bottom:16px;}
-    .label{color:#888;font-size:10px;margin-bottom:4px;}
-    .name{font-size:15px;font-weight:700;margin-bottom:16px;}
-    table{width:100%;border-collapse:collapse;margin-bottom:16px;}
-    thead{background:#111;color:#fff;}
-    th{padding:8px 10px;font-size:11px;font-weight:700;text-align:left;}
-    th:not(:first-child){text-align:right;}
-    td{padding:8px 10px;font-size:12px;border-bottom:1px solid #e5e7eb;}
-    td:not(:first-child){text-align:right;}
-    .totals{text-align:right;margin-bottom:20px;}
-    .totals div{margin-bottom:4px;font-size:12px;}
-    .total-main{font-size:18px;font-weight:900;color:#b91c1c;margin-top:8px;}
-    .footer{color:#888;font-size:10px;margin-top:24px;}
-  </style></head><body>
-  <h1>見積書</h1>
-  <div class="sub">Date: ${date}　有効期限: ${expiry}</div>
-  <hr>
-  <div class="label">見積先</div>
-  <div class="name">${to} 御中</div>
-  <div class="label">工事名</div>
-  <div style="font-size:16px;font-weight:700;margin-bottom:16px;">${siteName}</div>
-  <table>
-    <thead><tr><th>工事内容</th><th>税抜金額</th><th>消費税（10%）</th><th>税込合計</th></tr></thead>
-    <tbody><tr>
-      <td>${work}</td>
-      <td>¥${fmtN(amt)}</td>
-      <td>¥${fmtN(tax)}</td>
-      <td>¥${fmtN(total)}</td>
-    </tr></tbody>
-  </table>
-  <div class="totals">
-    <div>小計（税抜）：¥${fmtN(amt)}</div>
-    <div style="color:#1e40af;">消費税（10%）：¥${fmtN(tax)}</div>
-    <div class="total-main">見積合計（税込）：¥${fmtN(total)}</div>
-  </div>
-  ${note?`<div style="font-size:12px;margin-bottom:8px;">備考：${note}</div>`:''}
-  <div class="footer">有効期限：${expiry}　期限を過ぎた場合は再見積もりとなる場合があります。</div>
-  <script>window.onload=()=>{window.print();}<\/script>
-  </body></html>`;
-  const w=window.open('','_blank');
-  w.document.write(html);
-  w.document.close();
-}
-
-// ── PDF: SUMMARY ──
 function exportSummaryPDF(){
   if(!sites.length&&!expenses.length){alert('データがありません');return;}
   const totalRev=sites.reduce((a,s)=>a+s.rev,0);
@@ -1599,38 +1240,6 @@ function saveExpEdit(){
   renderAll();
 }
 
-// ── QUOTE EDIT ──
-let editingQuoteId=null;
-function editQuote(id){
-  const q=quotes.find(x=>x.id===id);if(!q)return;
-  editingQuoteId=id;
-  document.getElementById('eqTo').value=q.to||'';
-  document.getElementById('eqSiteName').value=q.siteName||'';
-  document.getElementById('eqWork').value=q.work||'';
-  document.getElementById('eqAmt').value=fmtN(q.amt);
-  document.getElementById('eqDate').value=q.date||'';
-  document.getElementById('eqExpiry').value=q.expiry||'';
-  document.getElementById('eqNote').value=q.note||'';
-  document.getElementById('quoteEditModal').style.display='flex';
-}
-function closeQuoteEdit(){document.getElementById('quoteEditModal').style.display='none';}
-function saveQuoteEdit(){
-  const q=quotes.find(x=>x.id===editingQuoteId);if(!q)return;
-  q.to=document.getElementById('eqTo').value.trim();
-  q.siteName=document.getElementById('eqSiteName').value.trim();
-  q.work=document.getElementById('eqWork').value.trim();
-  q.amt=toNum(document.getElementById('eqAmt').value);
-  q.date=document.getElementById('eqDate').value;
-  q.expiry=document.getElementById('eqExpiry').value;
-  q.note=document.getElementById('eqNote').value.trim();
-  q.tax=Math.round(q.amt*TAX);
-  q.total=q.amt+q.tax;
-  closeQuoteEdit();
-  renderAll();
-}
-
-// ── SITE EDIT ──
-let editingSiteId=null, editingPay='', editingType='請負';
 function editSite(id){
   const s=sites.find(x=>x.id===id);if(!s)return;
   editingSiteId=id;
