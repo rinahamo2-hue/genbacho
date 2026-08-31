@@ -563,7 +563,7 @@ const TAXCODE={0.10:'課税仕入10%',0.08:'課税仕入8%',0:'対象外'};
 // ── UTILS ──
 const fmt=n=>'¥'+Math.round(n).toLocaleString('ja-JP');
 const fmtN=n=>Math.round(n).toLocaleString('ja-JP');
-const fmtD=d=>d?d.replace(/-/g,'/'):'';
+const fmtD=d=>d?d.replace(/-/g,'/'):''
 
 // カンマ入力フィールド用
 function toNum(s){return parseFloat(String(s).replace(/,/g,''))||0;}
@@ -916,8 +916,7 @@ function renderExpenses(){
         <div class="ec-cat">${e.cat}${e.fromReceipt?'<span class="ai-badge">📷 領収書</span>':''}</div>
         <div class="ec-desc">${e.desc}</div>
         <div class="ec-meta">${e.date||'日付なし'} ／ ${sn}${e.invNo?' ／ <span style="color:var(--blue)">'+e.invNo+'</span>':''}</div>
-        ${e.img?`<img class="ec-img" src="${e.img}" onclick="openModal('${e.img}')">`:''}
-      </div>
+        ${e.img?`<img class="ec-img" src="${e.img}" onclick="openModal('${e.img}')">`:''}      </div>
       <div style="text-align:right;flex-shrink:0;margin-left:10px">
         <div class="ec-amt">${fmt(taxDisplay==='excl'?e.amt:e.total)}</div>
         <div class="ec-tax">税${tp}% ＋${fmt(e.tax)}</div>
@@ -947,8 +946,7 @@ function renderReceipts(){
         <div class="ec-cat">${e.cat}</div>
         <div class="ec-desc">${e.shop||e.desc}</div>
         <div class="ec-meta">${e.date||'日付なし'} ／ ${sn}</div>
-        ${e.img?`<img class="ec-img" src="${e.img}" onclick="openModal('${e.img}')">`:''}
-      </div>
+        ${e.img?`<img class="ec-img" src="${e.img}" onclick="openModal('${e.img}')">`:''}      </div>
       <div style="text-align:right;flex-shrink:0;margin-left:10px">
         <div class="ec-amt">${fmt(e.amt)}</div>
         <div class="ec-tax">税込${fmt(e.total)}</div>
@@ -1028,7 +1026,7 @@ function closeModal(){document.getElementById('imgModal').classList.remove('open
 
 // ── CSV ──
 function dlCSV(filename,rows){
-  const bom='\uFEFF';
+  const bom='﻿';
   const csv=bom+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
